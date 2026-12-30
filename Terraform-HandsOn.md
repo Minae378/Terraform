@@ -7,4 +7,4 @@ Azureの設計・構築業務をしているなら、Terraformは知っておく
 
 ## 1-2. ツールの説明
 身近な例でいうと、家を建てることに例えると分かりやすい
-![alt text](/image/image.png)
+![alt text](<Terraform・GitHub・VS Codeの役割図2.png>)
