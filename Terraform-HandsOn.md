@@ -66,3 +66,41 @@ Terraform v1.x.x
 ```
 
 ## STEP 2. Azure CLIをインストールする
+以下のページを参考にインストールする
+https://learn.microsoft.com/ja-jp/cli/azure/install-azure-cli-windows?view=azure-cli-latest&utm_source=chatgpt.com&pivots=winget
+
+1. PowerShellからデバイスコード認証でログインする
+```
+az login --use-device-code
+```
+
+PowerShellに以下のような案内が表示される。
+```
+To sign in, use a web browser to open
+https://microsoft.com/devicelogin
+
+and enter the code XXXXXXXX
+```
+
+2. ブラウザで認証するため、シークレットウィンドウ（InPrivate）で表示されたURLを開く。
+3. PowerShellに表示されたコードを入力する。
+4. Azureに使用しているアカウントでログインする。
+5. ログイン状態を確認する
+```
+az account show
+```
+
+正常にログインできていれば、以下のように表示される！
+
+```
+{
+  "environmentName": "AzureCloud",
+  "id": "サブスクリプションID",
+  "isDefault": true,
+  "name": "サブスクリプション名",
+  "state": "Enabled",
+  "tenantId": "テナントID"
+}
+```
+
+
