@@ -26,6 +26,7 @@ Terraformでよく使うコマンドは次の3つです。
 | terraform init | 初期化 |  
 | terraform plan | 変更内容の確認 |  
 | terraform apply | 実際に構築・変更 |  
+
 特に plan は重要。実行すると、何が作成・変更・削除されるのかを事前に確認できる。
 
 ### ※AzureのARMテンプレートとは何が違うのか？
@@ -35,6 +36,7 @@ Azureの構築をコードで行う方法はTerraformだけではない。
 | 記述形式 | HCL | JSON |
 | 対応クラウド | Azure、AWS、GCPなど | Azure中心 |
 | 主な用途 | 複数クラウドの構築管理 | Azure環境の構築管理 |
+
 AzureのARMテンプレートとTerraformは「同じようにコードでインフラを構築する仕組み」と考えると理解しやすい。
 
 ## 3 ハンズオンの手順
@@ -52,10 +54,10 @@ https://docs.hashicorp.com/terraform/install?utm_source=chatgpt.com
 2. ZIPファイルを展開
 3. terraform.exe を任意の場所に配置
 4. Windowsの検索欄で「システム環境変数の編集」を開く
-5. 「環境変数」を選択
+5. 「環境変数」を選択  
 ![alt text](/image/image2.png)
 
-6. Path＞編集
+6. Path＞編集  
 ![alt text](/image/image3.png)
 
 7. 新規 をクリックし、Terraformを配置した任意の場所のパスを追加
@@ -71,7 +73,7 @@ Terraform v1.x.x
 ```
 
 ## STEP 2. Azure CLIをインストールする
-以下のページを参考にインストールする
+以下のページを参考にインストールする  
 https://learn.microsoft.com/ja-jp/cli/azure/install-azure-cli-windows?view=azure-cli-latest&utm_source=chatgpt.com&pivots=winget
 
 1. PowerShellからデバイスコード認証でログインする
@@ -127,7 +129,7 @@ $env:ARM_SUBSCRIPTION_ID = (az account show --query id -o tsv)
 3. 以下の3つのファイルを作業用フォルダ配下に作成  
    ① main.tf  
    ② variables.tf  
-　 ③ outputs.tf  
+   ③ outputs.tf  
 
 それぞれの役割は以下のとおり。
 | ファイル | 役割 |
@@ -327,13 +329,13 @@ subnet_id = "/subscriptions/..."
 
 
 ## STEP 7. Azure Portalで構築結果を確認
-リソースグループ：RG-Terraform-HandsOn
+### リソースグループ：RG-Terraform-HandsOn
 ![alt text](/image/image5.png)
 
-Vnet：VNet-Terraform
+### Vnet：VNet-Terraform
 ![alt text](/image/image6.png)
 
-サブネット：Subnet-01
+### サブネット：Subnet-01
 ![alt text](/image/image7.png)
 
 
