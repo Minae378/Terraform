@@ -304,7 +304,11 @@ terraform apply
 Enter a value:
 ```
 
-と表示されたところに **yes** と入力。　　
+と表示されたところに 
+```
+yes
+```
+と入力。　　
 
 これでTerraformがAzureにリソースを作成。
 
@@ -320,3 +324,37 @@ subnet_id = "/subscriptions/..."
 ```
 
 ※Subnet IDは実際のサブスクリプションIDやリソースIDに応じて変わります。
+
+
+## STEP 7. Azure Portalで構築結果を確認
+リソースグループ：RG-Terraform-HandsOn
+![alt text](/image/image5.png)
+
+Vnet：VNet-Terraform
+![alt text](/image/image6.png)
+
+サブネット：Subnet-01
+![alt text](/image/image7.png)
+
+
+
+## STEP 8. Terraformで作成した環境を削除
+VSCodeのターミナルで次を実行します。
+```
+terraform destroy
+```
+
+削除対象が表示され、内容を確認して問題がなければ、
+```
+yes
+```
+と入力。
+
+これでTerraformが管理しているリソースを削除。 
+※NetworkWatcherのリソースは削除されない！ 
+
+
+>重要： Terraformで作成したリソースをAzure Portalから直接削除すると、Terraformが管理している状態と実際のAzure環境に差が生じることがあります。基本的にはTerraformで作成したものはTerraformで削除するようにする。
+
+
+
