@@ -5,9 +5,13 @@ Terraformは、Azureなどのクラウド環境を、コードを使って自動
 Azureの設計・構築業務をしているなら、Terraformは知っておくと今後のキャリアにも役立つ技術。  
 そのため、今回はVSCodeでTerraformのコードを書き、Terraformを使ってAzureに実際のリソースを作成する。
 
+<br>
+
 ## 2 ツールの説明
 身近な例でいうと、家を建てることに例えると分かりやすい
 ![alt text](/image/image.png)
+
+<br>
 
 Terraformを使った実際の作業の流れ  
 ### ① VSCode  
@@ -36,6 +40,8 @@ Azureの構築をコードで行う方法はTerraformだけではない。
 | 記述形式 | HCL | JSON |
 | 対応クラウド | Azure、AWS、GCPなど | Azure中心 |
 | 主な用途 | 複数クラウドの構築管理 | Azure環境の構築管理 |
+
+<br>
 
 AzureのARMテンプレートとTerraformは「同じようにコードでインフラを構築する仕組み」と考えると理解しやすい。
 
