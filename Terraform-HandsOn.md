@@ -13,17 +13,22 @@ Azureの設計・構築業務をしているなら、Terraformは知っておく
 
 <br>
 
-Terraformを使った実際の作業の流れ  
-### ① VSCode  
+---
+> ### Terraformを使った実際の作業の流れ  
+**① VSCode**  
 Terraformのコード（.tfファイル）を書く
 
-### ② Terraform  
+**② Terraform**  
 コードを読み込み、構築内容を確認・実行する
 
-### ③ Azure  
+**③ Azure**    
 VM・VNet・NSGなどが実際に構築される
 
-### 2-1 Terraformについて
+---
+
+<br>
+
+## 2-1 Terraformについて
 Terraformでよく使うコマンドは次の3つです。  
 | コマンド | 役割 |  
 | ---- | ---- |  
@@ -33,7 +38,9 @@ Terraformでよく使うコマンドは次の3つです。
 
 特に plan は重要。実行すると、何が作成・変更・削除されるのかを事前に確認できる。
 
-### ※AzureのARMテンプレートとは何が違うのか？
+<br>
+
+> ### ※AzureのARMテンプレートとは何が違うのか？
 Azureの構築をコードで行う方法はTerraformだけではない。  
 | 比較 | Terraform | ARMテンプレート |  
 | ---- | ---- | ---- |
@@ -45,6 +52,8 @@ Azureの構築をコードで行う方法はTerraformだけではない。
 
 AzureのARMテンプレートとTerraformは「同じようにコードでインフラを構築する仕組み」と考えると理解しやすい。
 
+<br>
+
 ## 3 ハンズオンの手順
 以下のリソースを作成する 
 | | | 
@@ -52,6 +61,8 @@ AzureのARMテンプレートとTerraformは「同じようにコードでイン
 | リソースグループ | RG-Terraform-HandsOn | 
 | 仮想ネットワーク | VNet-Terraform（10.0.0.0/16）|  
 | サブネット | Subnet-01（10.0.1.0/24） |  
+
+<br>
 
 ## STEP 1. Terraformをインストールする
 Terraform公式インストールページを開く。  
@@ -77,6 +88,8 @@ terraform -version
 ```
 Terraform v1.x.x
 ```
+
+<br>
 
 ## STEP 2. Azure CLIをインストールする
 以下のページを参考にインストールする  
@@ -122,12 +135,15 @@ az account show
 az account set --subscription "サブスクリプションID"
 ```
 
+<br>
+
 ## STEP 3. Terraformが使用するサブスクリプションIDを環境変数に設定
 ```
 $env:ARM_SUBSCRIPTION_ID = (az account show --query id -o tsv)
 ```
 これで、TerraformがAzureに接続するための準備完了
 
+<br>
 
 ## STEP 4. VSCodeでプロジェクトを作成する
 1. ローカルPC内に今回の作業用フォルダを作成
@@ -137,14 +153,17 @@ $env:ARM_SUBSCRIPTION_ID = (az account show --query id -o tsv)
    ② variables.tf  
    ③ outputs.tf  
 
-それぞれの役割は以下のとおり。
+<br>
+
+> ### ファイルの役割
+
 | ファイル | 役割 |
 | ---- | ---- |
 | main.tf | Azureに作成するリソースを定義 |
 | variables.tf | リソース名などの変数を定義 |
 | outputs.tf | 構築後に確認したい情報を出力 |
 
-
+<br>
 
 ## STEP 5. Terraformのコードを書く
 ### ① main.tf
@@ -195,6 +214,7 @@ resource "azurerm_subnet" "subnet" {
 - `location`：作成するリージョン  
 ※azurerm_resource_group はリソースの種類、rg はTerraform内で参照するための名前。
 
+<br>
 
 ### ② variables.tf
 variables.tf に以下のコードを貼り付けて、Ctrl＋S
@@ -228,6 +248,7 @@ variable "subnet_name" {
 例えば、リソースグループ名を変更したい場合、ここを変更すればOK。  
 default は初期値を意味する。
 
+<br>
 
 ### ③ outputs.tf
 outputs.tf に以下のコードを貼り付けて、Ctrl＋S
@@ -248,7 +269,7 @@ output "subnet_id" {
 これは、Terraformで構築したリソースの情報を表示するためのもの。
 例えば、構築後にVNetの名前やSubnetのIDを確認できる。
 
-
+<br>
 
 ## STEP 6. Terraformを実行
 実際にAzureに構築していく。  
@@ -258,6 +279,8 @@ output "subnet_id" {
 「・・・」＞ターミナル＞新しいターミナル
 ![alt text](/image/image4.png)
 
+<br>
+
 ### ① terraform init
 ```
 terraform init
@@ -265,6 +288,8 @@ terraform init
 必要なプロバイダーを準備する。  
 TerraformがAzureと連携するためのAzureRMプロバイダーをダウンロードする。  
 イメージとしては、TerraformをAzureで使える状態にする準備作業。  
+
+<br>
 
 ### ② terraform validate
 ```
@@ -277,6 +302,8 @@ terraform validate
 ```
 Success! The configuration is valid.
 ```
+
+<br>
 
 ### ③ terraform plan
 ```
@@ -298,6 +325,7 @@ Plan: 3 to add, 0 to change, 0 to destroy.
 
 と表示されれば、想定どおり。
 
+<br>
 
 ### ④ terraform apply
 構築する。
@@ -333,18 +361,19 @@ subnet_id = "/subscriptions/..."
 
 ※Subnet IDは実際のサブスクリプションIDやリソースIDに応じて変わります。
 
+<br>
 
 ## STEP 7. Azure Portalで構築結果を確認
-### リソースグループ：RG-Terraform-HandsOn
+> ### リソースグループ：RG-Terraform-HandsOn
 ![alt text](/image/image5.png)
 
-### Vnet：VNet-Terraform
+> ### Vnet：VNet-Terraform
 ![alt text](/image/image6.png)
 
-### サブネット：Subnet-01
+> ### サブネット：Subnet-01
 ![alt text](/image/image7.png)
 
-
+<br>
 
 ## STEP 8. Terraformで作成した環境を削除
 VSCodeのターミナルで次を実行します。
